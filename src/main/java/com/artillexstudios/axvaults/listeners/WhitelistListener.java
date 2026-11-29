@@ -3,7 +3,6 @@ package com.artillexstudios.axvaults.listeners;
 import com.artillexstudios.axvaults.vaults.Vault;
 import com.artillexstudios.axvaults.vaults.VaultManager;
 
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -37,7 +36,6 @@ public class WhitelistListener implements Listener {
 
             if (CONFIG.getString("whitelisted-items." + s + ".item-model-data") != null && it.getItemMeta() != null && it.getItemMeta().getItemModel() != null) {
                 if (it.getItemMeta().getItemModel().toString().equalsIgnoreCase(CONFIG.getString("whitelisted-items." + s + ".item-model-data"))) {
-                    Bukkit.getLogger().warning(it.getItemMeta().getItemModel().toString());
                     banned = false;
                 }
             }
