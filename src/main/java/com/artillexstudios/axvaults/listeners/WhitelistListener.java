@@ -1,8 +1,9 @@
 package com.artillexstudios.axvaults.listeners;
 
-import com.artillexstudios.axvaults.utils.IntRange;
 import com.artillexstudios.axvaults.vaults.Vault;
 import com.artillexstudios.axvaults.vaults.VaultManager;
+
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -32,16 +33,13 @@ public class WhitelistListener implements Listener {
         final ItemStack it = event.getClick() == ClickType.NUMBER_KEY ? player.getInventory().getItem(event.getHotbarButton()) : event.getCurrentItem();
         if (it == null) return;
         for (String s : CONFIG.getSection("whitelisted-items").getRoutesAsStrings(false)) {
-            boolean banned = false;
+            boolean banned = true;
 
-            if (CONFIG.getString("whitelisted-items." + s + ".material") != null) {
-                if (it.getType().toString().equalsIgnoreCase(CONFIG.getString("whitelisted-items." + s + ".material"))) continue;
-                banned = true;
-            }
-
-            if (CONFIG.getString("whitelisted-items." + s + ".custom-model-data") != null) {
-                if (it.getItemMeta() != null && IntRange.parseIntRange(CONFIG.getString("whitelisted-items." + s + ".custom-model-data")).contains(it.getItemMeta().getCustomModelData())) continue;
-                banned = true;
+            if (CONFIG.getString("whitelisted-items." + s + ".item-model-data") != null && it.getItemMeta() != null && it.getItemMeta().getItemModel() != null) {
+                if (it.getItemMeta().getItemModel().toString().equalsIgnoreCase(CONFIG.getString("whitelisted-items." + s + ".item-model-data"))) {
+                    Bukkit.getLogger().warning(it.getItemMeta().getItemModel().toString());
+                    banned = false;
+                }
             }
 
             if (banned) {
