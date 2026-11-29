@@ -1,7 +1,7 @@
 package com.artillexstudios.axvaults.listeners;
 
 import com.artillexstudios.axapi.utils.PaperUtils;
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.guis.VaultSelector;
 import com.artillexstudios.axvaults.vaults.Vault;
 import com.artillexstudios.axvaults.vaults.VaultManager;
@@ -11,7 +11,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 
-import static com.artillexstudios.axvaults.AxVaults.CONFIG;
+import static com.artillexstudios.axvaults.BxVaults.CONFIG;
 
 public class InventoryClickListener implements Listener {
 
@@ -19,7 +19,7 @@ public class InventoryClickListener implements Listener {
     public void onClick(InventoryClickEvent event) {
         Player player = (Player) event.getWhoClicked();
         if (!(PaperUtils.getHolder(event.getInventory(), false) instanceof Vault)) return;
-        if (AxVaults.isStopping()) {
+        if (BxVaults.isStopping()) {
             event.setCancelled(true);
             return;
         }

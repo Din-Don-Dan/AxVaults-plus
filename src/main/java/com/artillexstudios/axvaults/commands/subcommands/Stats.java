@@ -7,8 +7,8 @@ import org.bukkit.command.CommandSender;
 import java.util.HashMap;
 import java.util.List;
 
-import static com.artillexstudios.axvaults.AxVaults.MESSAGES;
-import static com.artillexstudios.axvaults.AxVaults.MESSAGEUTILS;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGES;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGEUTILS;
 
 public enum Stats {
     INSTANCE;

@@ -1,13 +1,13 @@
 package com.artillexstudios.axvaults.database.messaging;
 
 import com.artillexstudios.axapi.executor.ExceptionReportingScheduledThreadPool;
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.database.impl.MySQL;
 
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
-import static com.artillexstudios.axvaults.AxVaults.CONFIG;
+import static com.artillexstudios.axvaults.BxVaults.CONFIG;
 
 public class SQLMessaging {
     private static ScheduledExecutorService executor = null;
@@ -20,7 +20,7 @@ public class SQLMessaging {
             CONFIG.save();
             return;
         }
-        if (!(AxVaults.getDatabase() instanceof MySQL db)) { // remove unsupported setting if unused
+        if (!(BxVaults.getDatabase() instanceof MySQL db)) { // remove unsupported setting if unused
             CONFIG.remove("multi-server-support");
             CONFIG.save();
             return;

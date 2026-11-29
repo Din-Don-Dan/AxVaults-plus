@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static com.artillexstudios.axvaults.AxVaults.MESSAGEUTILS;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGEUTILS;
 
 public enum View {
     INSTANCE;

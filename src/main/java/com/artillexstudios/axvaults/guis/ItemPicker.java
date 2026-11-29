@@ -22,8 +22,8 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
-import static com.artillexstudios.axvaults.AxVaults.CONFIG;
-import static com.artillexstudios.axvaults.AxVaults.MESSAGES;
+import static com.artillexstudios.axvaults.BxVaults.CONFIG;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGES;
 
 public class ItemPicker {
     private static final Cooldown<Player> cooldown = Cooldown.createSynchronized();

@@ -2,7 +2,7 @@ package com.artillexstudios.axvaults.database.impl;
 
 import com.artillexstudios.axapi.serializers.Serializers;
 import com.artillexstudios.axapi.utils.StringUtils;
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.database.Database;
 import com.artillexstudios.axvaults.placed.PlacedVaults;
 import com.artillexstudios.axvaults.utils.ThreadUtils;
@@ -33,7 +33,7 @@ public class H2 implements Database {
     @Override
     public void setup() {
         try {
-            conn = new JdbcConnection("jdbc:h2:./" + AxVaults.getInstance().getDataFolder() + "/data;mode=MySQL", new Properties(), null, null, false);
+            conn = new JdbcConnection("jdbc:h2:./" + BxVaults.getInstance().getDataFolder() + "/data;mode=MySQL", new Properties(), null, null, false);
             conn.setAutoCommit(true);
         } catch (Exception e) {
             throw new RuntimeException(e);

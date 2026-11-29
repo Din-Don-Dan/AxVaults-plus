@@ -1,6 +1,6 @@
 package com.artillexstudios.axvaults.commands.subcommands;
 
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.schedulers.AutoSaveScheduler;
 import com.artillexstudios.axvaults.utils.VaultUtils;
 import com.artillexstudios.axvaults.vaults.Vault;
@@ -12,14 +12,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-import static com.artillexstudios.axvaults.AxVaults.MESSAGEUTILS;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGEUTILS;
 
 public enum Save {
     INSTANCE;
 
     public void execute(CommandSender sender, boolean autosave) {
         long time = System.currentTimeMillis();
-        AxVaults.getThreadedQueue().submit(() -> {
+        BxVaults.getThreadedQueue().submit(() -> {
             if (autosave) {
                 AutoSaveScheduler.getSaveRunnable().run();
                 MESSAGEUTILS.sendLang(sender, "save.manual", Map.of("%time%", "" + (System.currentTimeMillis() - time)));

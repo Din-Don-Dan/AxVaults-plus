@@ -2,7 +2,7 @@ package com.artillexstudios.axvaults.vaults;
 
 import com.artillexstudios.axapi.utils.ContainerUtils;
 import com.artillexstudios.axapi.utils.StringUtils;
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.hooks.HookManager;
 import com.artillexstudios.axvaults.utils.SoundUtils;
 import com.artillexstudios.axvaults.utils.ThreadUtils;
@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import static com.artillexstudios.axvaults.AxVaults.MESSAGES;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGES;
 
 public class Vault implements InventoryHolder {
     private final VaultPlayer vaultPlayer;
@@ -110,7 +110,7 @@ public class Vault implements InventoryHolder {
     }
 
     public void open(@NotNull Player player) {
-        if (AxVaults.isStopping()) {
+        if (BxVaults.isStopping()) {
             // prevent opening vaults when the plugin is shutting down
             return;
         }

@@ -1,7 +1,7 @@
 package com.artillexstudios.axvaults.utils;
 
 import com.artillexstudios.axapi.scheduler.Scheduler;
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import org.bukkit.entity.Player;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,17 +24,17 @@ public class ThreadUtils {
     }
 
     public static void runAsync(Runnable runnable) {
-        if (AxVaults.isStopping()) {
+        if (BxVaults.isStopping()) {
             runSync(runnable);
         } else if (!Scheduler.get().isGlobalTickThread()) {
             runnable.run();
         } else {
-            AxVaults.getThreadedQueue().submit(runnable);
+            BxVaults.getThreadedQueue().submit(runnable);
         }
     }
 
     public static void runSync(Runnable runnable) {
-        if (Scheduler.get().isGlobalTickThread() || AxVaults.isStopping()) {
+        if (Scheduler.get().isGlobalTickThread() || BxVaults.isStopping()) {
             runnable.run();
         } else {
             Scheduler.get().run(runnable);
@@ -42,7 +42,7 @@ public class ThreadUtils {
     }
 
     public static void runSync(Player player, Runnable runnable) {
-        if (Scheduler.get().isOwnedByCurrentRegion(player.getLocation()) || AxVaults.isStopping()) {
+        if (Scheduler.get().isOwnedByCurrentRegion(player.getLocation()) || BxVaults.isStopping()) {
             runnable.run();
         } else {
             Scheduler.get().run(player, task -> runnable.run(), runnable);

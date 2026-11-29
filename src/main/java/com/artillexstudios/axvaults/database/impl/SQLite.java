@@ -2,7 +2,7 @@ package com.artillexstudios.axvaults.database.impl;
 
 import com.artillexstudios.axapi.serializers.Serializers;
 import com.artillexstudios.axapi.utils.StringUtils;
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.database.Database;
 import com.artillexstudios.axvaults.placed.PlacedVaults;
 import com.artillexstudios.axvaults.utils.ThreadUtils;
@@ -34,7 +34,7 @@ public class SQLite implements Database {
     public void setup() {
         try {
             Class.forName("org.sqlite.JDBC");
-            this.conn = DriverManager.getConnection(String.format("jdbc:sqlite:%s/data.db", AxVaults.getInstance().getDataFolder()));
+            this.conn = DriverManager.getConnection(String.format("jdbc:sqlite:%s/data.db", BxVaults.getInstance().getDataFolder()));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

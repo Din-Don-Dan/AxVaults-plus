@@ -23,6 +23,7 @@ import com.artillexstudios.axvaults.database.messaging.SQLMessaging;
 import com.artillexstudios.axvaults.hooks.HookManager;
 import com.artillexstudios.axvaults.libraries.Libraries;
 import com.artillexstudios.axvaults.listeners.BlacklistListener;
+import com.artillexstudios.axvaults.listeners.WhitelistListener;
 import com.artillexstudios.axvaults.listeners.BlockBreakListener;
 import com.artillexstudios.axvaults.listeners.InventoryClickListener;
 import com.artillexstudios.axvaults.listeners.InventoryCloseListener;
@@ -43,7 +44,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-public final class AxVaults extends AxPlugin {
+public final class BxVaults extends AxPlugin {
     private static boolean stopping = false;
     public static Config CONFIG;
     public static Config MESSAGES;
@@ -102,6 +103,7 @@ public final class AxVaults extends AxPlugin {
 
         getServer().getPluginManager().registerEvents(new PlayerListeners(), this);
         getServer().getPluginManager().registerEvents(new BlacklistListener(), this);
+        getServer().getPluginManager().registerEvents(new WhitelistListener(), this);
         getServer().getPluginManager().registerEvents(new PlayerInteractListener(), this);
         getServer().getPluginManager().registerEvents(new BlockBreakListener(), this);
         getServer().getPluginManager().registerEvents(new InventoryCloseListener(), this);

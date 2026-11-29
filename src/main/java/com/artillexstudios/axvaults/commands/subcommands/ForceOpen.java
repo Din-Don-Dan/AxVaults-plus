@@ -10,7 +10,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Collections;
 import java.util.HashMap;
 
-import static com.artillexstudios.axvaults.AxVaults.MESSAGEUTILS;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGEUTILS;
 
 public enum ForceOpen {
     INSTANCE;

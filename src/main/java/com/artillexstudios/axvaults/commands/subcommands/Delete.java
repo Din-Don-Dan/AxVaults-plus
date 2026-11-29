@@ -1,6 +1,6 @@
 package com.artillexstudios.axvaults.commands.subcommands;
 
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.vaults.Vault;
 import com.artillexstudios.axvaults.vaults.VaultManager;
 import org.bukkit.OfflinePlayer;
@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender;
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.artillexstudios.axvaults.AxVaults.MESSAGEUTILS;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGEUTILS;
 
 public enum Delete {
     INSTANCE;
@@ -26,7 +26,7 @@ public enum Delete {
                 return;
             }
             VaultManager.removeVault(vault);
-            AxVaults.getDatabase().deleteVault(player.getUniqueId(), number);
+            BxVaults.getDatabase().deleteVault(player.getUniqueId(), number);
             MESSAGEUTILS.sendLang(sender, "delete", replacements);
         });
     }

@@ -1,6 +1,6 @@
-name: AxVaults
+name: BxVaults
 version: '${project.version}'
-main: com.artillexstudios.axvaults.AxVaults
+main: com.artillexstudios.axvaults.BxVaults
 api-version: '1.20'
 folia-supported: true
 

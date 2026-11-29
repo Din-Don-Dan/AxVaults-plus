@@ -3,7 +3,7 @@ package com.artillexstudios.axvaults.utils;
 import com.artillexstudios.axapi.config.Config;
 import com.artillexstudios.axapi.scheduler.Scheduler;
 import com.artillexstudios.axapi.utils.StringUtils;
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -43,9 +43,9 @@ public class UpdateNotifier implements Listener {
     }
 
     public UpdateNotifier() {
-        this.current = AxVaults.getInstance().getDescription().getVersion();
+        this.current = BxVaults.getInstance().getDescription().getVersion();
 
-        AxVaults.getInstance().getServer().getPluginManager().registerEvents(this, AxVaults.getInstance());
+        BxVaults.getInstance().getServer().getPluginManager().registerEvents(this, BxVaults.getInstance());
 
         long time = 30L * 60L * 20L;
         Scheduler.get().runAsyncTimer(t -> {
@@ -64,7 +64,7 @@ public class UpdateNotifier implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         if (latest == null || newest) return;
         if (!onJoin) return;
-        if (!event.getPlayer().hasPermission(AxVaults.getInstance().getName().toLowerCase() + ".update-notify")) return;
+        if (!event.getPlayer().hasPermission(BxVaults.getInstance().getName().toLowerCase() + ".update-notify")) return;
         Scheduler.get().runLaterAsync(t -> {
             event.getPlayer().sendMessage(getMessage());
         }, 50L);
@@ -81,7 +81,7 @@ public class UpdateNotifier implements Listener {
     private String readVersion() {
         try (HttpClient client = HttpClient.newHttpClient()) {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(new URI("https://www.artillex-studios.com/api/v1/resource/%s/latest-version".formatted(AxVaults.getInstance().getName())))
+                    .uri(new URI("https://www.artillex-studios.com/api/v1/resource/%s/latest-version".formatted(BxVaults.getInstance().getName())))
                     .timeout(Duration.of(10, SECONDS))
                     .GET()
                     .build();

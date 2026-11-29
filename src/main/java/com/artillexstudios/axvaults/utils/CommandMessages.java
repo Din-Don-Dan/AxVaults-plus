@@ -5,8 +5,8 @@ import revxrsal.commands.locales.LocaleReader;
 
 import java.util.Locale;
 
-import static com.artillexstudios.axvaults.AxVaults.CONFIG;
-import static com.artillexstudios.axvaults.AxVaults.MESSAGES;
+import static com.artillexstudios.axvaults.BxVaults.CONFIG;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGES;
 
 public class CommandMessages implements LocaleReader {
     @Override

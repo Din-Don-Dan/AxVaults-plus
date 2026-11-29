@@ -1,6 +1,6 @@
 package com.artillexstudios.axvaults.listeners;
 
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.database.impl.MySQL;
 import com.artillexstudios.axvaults.vaults.VaultManager;
 import com.artillexstudios.axvaults.vaults.VaultPlayer;
@@ -23,16 +23,16 @@ public class PlayerListeners implements Listener {
     @EventHandler
     public void onJoin(@NotNull PlayerJoinEvent event) {
         VaultManager.loadPlayer(event.getPlayer());
-        if (AxVaults.getDatabase() instanceof MySQL db) db.checkForChanges();
+        if (BxVaults.getDatabase() instanceof MySQL db) db.checkForChanges();
     }
 
     @EventHandler
     public void onQuit(@NotNull PlayerQuitEvent event) {
         VaultPlayer vaultPlayer = VaultManager.getPlayerOrNull(event.getPlayer());
         if (vaultPlayer == null) return;
-        AxVaults.getThreadedQueue().submit(() -> {
+        BxVaults.getThreadedQueue().submit(() -> {
             vaultPlayer.save();
-            if (AxVaults.getDatabase() instanceof MySQL db) db.checkForChanges();
+            if (BxVaults.getDatabase() instanceof MySQL db) db.checkForChanges();
         });
     }
 }

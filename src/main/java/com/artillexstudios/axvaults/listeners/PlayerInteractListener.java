@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.artillexstudios.axvaults.AxVaults.CONFIG;
+import static com.artillexstudios.axvaults.BxVaults.CONFIG;
 
 public class PlayerInteractListener implements Listener {
     private static final Cooldown<Player> cooldown = Cooldown.create();

@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 
-import static com.artillexstudios.axvaults.AxVaults.MESSAGEUTILS;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGEUTILS;
 
 public enum Open {
     INSTANCE;

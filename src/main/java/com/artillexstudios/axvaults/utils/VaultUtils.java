@@ -2,12 +2,12 @@ package com.artillexstudios.axvaults.utils;
 
 import com.artillexstudios.axapi.serializers.Serializers;
 import com.artillexstudios.axapi.utils.logging.LogUtils;
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.vaults.Vault;
 
 import java.util.concurrent.CompletableFuture;
 
-import static com.artillexstudios.axvaults.AxVaults.CONFIG;
+import static com.artillexstudios.axvaults.BxVaults.CONFIG;
 
 public class VaultUtils {
     private static boolean asyncItemSerializer;
@@ -28,7 +28,7 @@ public class VaultUtils {
             return null;
         }).thenAccept(result -> {
             ThreadUtils.runAsync(() -> {
-                AxVaults.getDatabase().saveVault(vault, result);
+                BxVaults.getDatabase().saveVault(vault, result);
                 cf.complete(null);
             });
         });

@@ -1,6 +1,6 @@
 package com.artillexstudios.axvaults.vaults;
 
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.utils.PermissionUtils;
 import com.artillexstudios.axvaults.utils.ThreadUtils;
 import com.artillexstudios.axvaults.utils.VaultUtils;
@@ -18,7 +18,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
-import static com.artillexstudios.axvaults.AxVaults.CONFIG;
+import static com.artillexstudios.axvaults.BxVaults.CONFIG;
 
 public class VaultPlayer {
     private final UUID uuid;
@@ -38,7 +38,7 @@ public class VaultPlayer {
     }
 
     public void load() {
-        AxVaults.getDatabase().loadVaults(this);
+        BxVaults.getDatabase().loadVaults(this);
         loaded = true;
     }
 
@@ -89,7 +89,7 @@ public class VaultPlayer {
     }
 
     public void save() {
-        AxVaults.getThreadedQueue().submit(() -> {
+        BxVaults.getThreadedQueue().submit(() -> {
             for (Vault vault : vaultMap.values()) {
                 VaultUtils.save(vault);
             }

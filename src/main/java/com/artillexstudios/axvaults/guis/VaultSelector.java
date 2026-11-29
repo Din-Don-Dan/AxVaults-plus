@@ -5,7 +5,7 @@ import com.artillexstudios.axapi.reflection.ClassUtils;
 import com.artillexstudios.axapi.utils.Cooldown;
 import com.artillexstudios.axapi.utils.ItemBuilder;
 import com.artillexstudios.axapi.utils.StringUtils;
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.utils.ThreadUtils;
 import com.artillexstudios.axvaults.vaults.Vault;
 import com.artillexstudios.axvaults.vaults.VaultPlayer;
@@ -21,9 +21,9 @@ import org.jetbrains.annotations.NotNull;
 import java.util.HashMap;
 import java.util.concurrent.CompletableFuture;
 
-import static com.artillexstudios.axvaults.AxVaults.CONFIG;
-import static com.artillexstudios.axvaults.AxVaults.MESSAGES;
-import static com.artillexstudios.axvaults.AxVaults.MESSAGEUTILS;
+import static com.artillexstudios.axvaults.BxVaults.CONFIG;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGES;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGEUTILS;
 
 public class VaultSelector {
     private static final Cooldown<Player> cooldown = Cooldown.createSynchronized();
@@ -117,7 +117,7 @@ public class VaultSelector {
 
         Vault vault = vaultPlayer.getVault(num);
         CompletableFuture<GuiItem> cf = new CompletableFuture<>();
-        AxVaults.getThreadedQueue().submit(() -> {
+        BxVaults.getThreadedQueue().submit(() -> {
             if (vault != null) {
                 replacements.put("%used%", "" + vault.getSlotsFilled());
                 replacements.put("%max%", "" + vault.getStorage().getSize());

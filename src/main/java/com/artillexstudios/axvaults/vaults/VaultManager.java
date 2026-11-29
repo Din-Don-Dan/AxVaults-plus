@@ -1,6 +1,6 @@
 package com.artillexstudios.axvaults.vaults;
 
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.utils.ThreadUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -33,7 +33,7 @@ public class VaultManager {
         if (players.containsKey(offlinePlayer.getUniqueId())) return;
 
         VaultPlayer vaultPlayer = new VaultPlayer(offlinePlayer.getUniqueId());
-        AxVaults.getThreadedQueue().submit(vaultPlayer::load);
+        BxVaults.getThreadedQueue().submit(vaultPlayer::load);
     }
 
     // the future is always completed from the main thread
@@ -52,7 +52,7 @@ public class VaultManager {
         }
 
         loadingPlayers.put(offlinePlayer.getUniqueId(), cf);
-        AxVaults.getThreadedQueue().submit(() -> {
+        BxVaults.getThreadedQueue().submit(() -> {
             vaultPlayer.load(cf);
         });
         cf.thenRun(() -> {

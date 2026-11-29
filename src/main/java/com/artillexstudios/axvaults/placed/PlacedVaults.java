@@ -1,6 +1,6 @@
 package com.artillexstudios.axvaults.placed;
 
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import org.bukkit.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -16,7 +16,7 @@ public class PlacedVaults {
     }
 
     public static void removeVault(@NotNull Location location) {
-        AxVaults.getThreadedQueue().submit(() -> AxVaults.getDatabase().removeVault(location));
+        BxVaults.getThreadedQueue().submit(() -> BxVaults.getDatabase().removeVault(location));
         vaults.remove(location);
         // todo: remove hologram?
     }

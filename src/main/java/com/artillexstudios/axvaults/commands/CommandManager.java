@@ -1,6 +1,6 @@
 package com.artillexstudios.axvaults.commands;
 
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import com.artillexstudios.axvaults.utils.CommandMessages;
 import com.artillexstudios.axvaults.vaults.VaultManager;
 import com.artillexstudios.axvaults.vaults.VaultPlayer;
@@ -13,13 +13,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import static com.artillexstudios.axvaults.AxVaults.CONFIG;
+import static com.artillexstudios.axvaults.BxVaults.CONFIG;
 
 public class CommandManager {
     private static BukkitCommandHandler handler = null;
 
     public static void load() {
-        handler = BukkitCommandHandler.create(AxVaults.getInstance());
+        handler = BukkitCommandHandler.create(BxVaults.getInstance());
 
         handler.getAutoCompleter().registerSuggestion("vaults", (args, sender, command) -> {
             final Player player = Bukkit.getPlayer(sender.getUniqueId());

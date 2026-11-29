@@ -69,6 +69,8 @@ gui-refresh-cooldown-milliseconds: 100
 # we suggest creating a spark report and sending it to the developers before using this
 async-item-serializer: false
 
+
+
 # list of items that CAN'T be put into vaults
 #
 # supported regex: (optional)
@@ -89,23 +91,24 @@ blacklist-items:
     material: BARRIER
     name: "*Another custom item*"
 
+# list of items that CAN be put in vaults
+whitelisted-items:
+  "1":
+    material: "paper"
+    custom-model-data: 100-250
+  "2":
+    material: "paper"
+    custom-model-data: 300-700
+
 # you must define at least 1
 # requires a restart to update
 player-command-aliases:
-  - "axvault"
-  - "vault"
-  - "pv"
-  - "axpv"
-  - "axvaults"
-  - "vaults"
+  - "bvault"
 
 # you must define at least 1
 # requires a restart to update
 admin-command-aliases:
-  - "axvaultsadmin"
-  - "axvaultadmin"
-  - "vaultadmin"
-  - "vaultsadmin"
+  - "bvaultsadmin"
 
 # should be plugin notify you if there is a new update?
 update-notifier:

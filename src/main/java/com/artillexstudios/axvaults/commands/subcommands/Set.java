@@ -1,11 +1,11 @@
 package com.artillexstudios.axvaults.commands.subcommands;
 
-import com.artillexstudios.axvaults.AxVaults;
+import com.artillexstudios.axvaults.BxVaults;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
-import static com.artillexstudios.axvaults.AxVaults.MESSAGEUTILS;
+import static com.artillexstudios.axvaults.BxVaults.MESSAGEUTILS;
 
 public enum Set {
     INSTANCE;
@@ -17,13 +17,13 @@ public enum Set {
             return;
         }
 
-        AxVaults.getThreadedQueue().submit(() -> {
-            if (AxVaults.getDatabase().isVault(block.getLocation())) {
+        BxVaults.getThreadedQueue().submit(() -> {
+            if (BxVaults.getDatabase().isVault(block.getLocation())) {
                 MESSAGEUTILS.sendLang(sender, "set.already");
                 return;
             }
 
-            AxVaults.getDatabase().setVault(block.getLocation(), number);
+            BxVaults.getDatabase().setVault(block.getLocation(), number);
             MESSAGEUTILS.sendLang(sender, "set.success");
         });
     }
